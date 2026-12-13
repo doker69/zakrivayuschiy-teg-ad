@@ -13,4 +13,251 @@
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  padding-block: 100px;
+  color: var(--ink);
+  font-family: var(--text-font);
+  font-size: 18px;
+  font-variation-settings: var(--text-weight);
+  background: var(--page-gradient) var(--paper) center / cover fixed;
+}
+
+.header,
+.main {
+  inline-size: var(--panel-size);
+  margin-inline: auto;
+}
+
+.header {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  inline-size: min(100%, 704px);
+  border: 2px solid var(--ink);
+  padding-block: clamp(120px, 117.54px + 0.6573vw, 127px);
+  font-family: var(--accent-font);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  background-color: var(--paper);
+}
+
+.header__logo {
+  font-size: clamp(42px, 43.37px + 1.5023vw, 65px);
+}
+
+.header__title {
+  font-weight: 400;
+  font-size: clamp(14px, 10.83px + 0.8451vw, 23px);
+}
+
+.main {
+  margin-block-start: 100px;
+}
+
+.cards {
+  display: grid;
+  gap: 50px;
+}
+
+.card {
+  border: 2px solid var(--ink);
+  background-color: var(--paper);
+}
+
+.card__title {
+  padding: 4px 10px;
+  font-size: inherit;
+  font-variation-settings: var(--heading-weight);
+}
+
+.card__media {
+  position: relative;
+  overflow: hidden;
+  border-block: 2px solid var(--ink);
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.card__image_muted {
+  filter: saturate(0.3);
+}
+
+.card__image_vivid {
+  filter: saturate(4);
+}
+
+.card__image_shifted {
+  filter: hue-rotate(28deg);
+}
+
+.card__image_inverted {
+  filter: invert(0.8);
+}
+
+.card__image_sepia {
+  filter: sepia(0.9);
+}
+
+.card__image_blurred {
+  filter: blur(16px);
+}
+
+.card__image_dreamy {
+  filter: hue-rotate(90deg) saturate(0.7) brightness(0.85);
+}
+
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  z-index: 1;
+  opacity: 0.5;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  text-shadow:
+    -1px 0 var(--paper), 1px 0 var(--paper),
+    0 -1px var(--paper), 0 1px var(--paper);
+  mix-blend-mode: hard-light;
+}
+
+@supports (-webkit-text-stroke: 1px #fff) or (text-stroke: 1px #fff) {
+  .card__label {
+    text-shadow: none;
+    -webkit-text-stroke: 1px var(--paper);
+  }
+}
+
+.card__content {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+  line-height: 21px;
+}
+
+.card__actions {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 6px;
+}
+
+.card__icon-button {
+  display: grid;
+  place-items: center;
+  inline-size: 39px;
+  block-size: 38px;
+  border: 2px solid transparent;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--ink);
+  outline: none;
+}
+
+.button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  padding: 0;
+  font-family: var(--accent-font);
+  font-size: 14px;
+  line-height: 1;
+  background-color: var(--paper);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: 2px 2px var(--ink);
+}
+
+.button::before {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  transition: transform 0.5s ease-in-out;
+  transform: scaleX(0);
+  transform-origin: left;
+  content: '';
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+.button__text,
+.button__icon {
+  position: relative;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  inline-size: 130px;
+  min-block-size: 38px;
+}
+
+.save-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 70px auto 0;
+  padding: 15px 18px;
+}
+
+.dialog {
+  inline-size: min(353px, calc(100% - 34px));
+  max-inline-size: none;
+  border: 2px solid var(--ink);
+  padding: 30px;
+  color: var(--ink);
+  font-family: var(--accent-font);
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  background-color: var(--paper);
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 75%);
+}
+
+.dialog__message {
+  display: grid;
+  grid-template-columns: 39px 1fr;
+  align-items: center;
+  gap: 20px;
+  margin-block-end: 30px;
+}
+
+.dialog__button {
+  inline-size: 100%;
+  min-block-size: 38px;
+}
+
+@media (width < 768px) {
+  .save-button {
+    flex-direction: column;
+    margin-block-start: 50px;
+  }
+
+  .button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .dialog {
+    padding-inline: clamp(23px, 10vw, 40px);
+  }
 }
